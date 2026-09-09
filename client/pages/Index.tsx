@@ -3,6 +3,9 @@ import { MerendaBanner } from '../components/MerendaBanner';
 import { OpeningStatus } from '../components/OpeningStatus';
 import { Seo } from '../components/Seo';
 
+// Flag per mostrare/nascondere la sezione Promo Estate (impostare su `true` per riattivarla in futuro)
+const SHOW_SUMMER_PROMO = false;
+
 export default function Index() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -178,32 +181,34 @@ export default function Index() {
       <main>
         <h1 className="sr-only">PizzaRio, pizzeria italo-brasiliana a San Giovanni Rotondo</h1>
 
-      {/* Promozione estiva: primo contenuto visibile */}
-      <section id="home" aria-labelledby="promo-estate-title" className="bg-pizzario-red px-4 pb-10 pt-32 sm:px-6 sm:pb-14 sm:pt-36 lg:py-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-7 lg:grid-cols-[1fr_0.72fr] lg:gap-12">
-          <div className="max-w-2xl text-white">
-            <p className="font-montserrat text-xs font-bold uppercase tracking-[0.18em] text-white/80">Promo estate</p>
-            <h2 id="promo-estate-title" className="mt-3 font-margarine text-4xl leading-tight sm:text-5xl lg:text-6xl">La domenica, pizza con vista mare</h2>
-            <p className="mt-4 max-w-prose font-montserrat text-base leading-relaxed text-white/90 sm:text-lg">Ogni domenica, fino al 31 agosto, dalle 7:30 alle 11: pizza da portare al mare.</p>
-            <a href="tel:+393880993921" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 font-montserrat font-bold text-pizzario-red shadow-xl transition hover:-translate-y-0.5 hover:bg-pizzario-beige focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Info e prenotazioni: 388 099 3921</a>
+      {/* Promozione estiva: primo contenuto visibile (disattivata temporaneamente, riattivabile impostando SHOW_SUMMER_PROMO = true) */}
+      {SHOW_SUMMER_PROMO && (
+        <section id="home" aria-labelledby="promo-estate-title" className="bg-pizzario-red px-4 pb-10 pt-32 sm:px-6 sm:pb-14 sm:pt-36 lg:py-16">
+          <div className="mx-auto grid max-w-6xl items-center gap-7 lg:grid-cols-[1fr_0.72fr] lg:gap-12">
+            <div className="max-w-2xl text-white">
+              <p className="font-montserrat text-xs font-bold uppercase tracking-[0.18em] text-white/80">Promo estate</p>
+              <h2 id="promo-estate-title" className="mt-3 font-margarine text-4xl leading-tight sm:text-5xl lg:text-6xl">La domenica, pizza con vista mare</h2>
+              <p className="mt-4 max-w-prose font-montserrat text-base leading-relaxed text-white/90 sm:text-lg">Ogni domenica, fino al 31 agosto, dalle 7:30 alle 11: pizza da portare al mare.</p>
+              <a href="tel:+393880993921" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 font-montserrat font-bold text-pizzario-red shadow-xl transition hover:-translate-y-0.5 hover:bg-pizzario-beige focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Info e prenotazioni: 388 099 3921</a>
+            </div>
+            <img
+              src="/src/assets/promotions/promo-estate-2026-320.webp"
+              srcSet="/src/assets/promotions/promo-estate-2026-320.webp 320w, /src/assets/promotions/promo-estate-2026-480.webp 480w, /src/assets/promotions/promo-estate-2026-640.webp 640w"
+              sizes="(min-width: 1024px) 384px, (min-width: 640px) 320px, 272px"
+              alt="Locandina della promozione estiva PizzaRio: pizza da portare al mare ogni domenica dalle 7:30 alle 11."
+              className="mx-auto aspect-[3/4] w-full max-w-[17rem] rounded-[2rem] border-4 border-white/25 object-cover shadow-2xl sm:max-w-xs lg:max-w-sm"
+              loading="eager"
+              decoding="async"
+              width="640"
+              height="853"
+              fetchPriority="high"
+            />
           </div>
-          <img
-            src="/src/assets/promotions/promo-estate-2026-320.webp"
-            srcSet="/src/assets/promotions/promo-estate-2026-320.webp 320w, /src/assets/promotions/promo-estate-2026-480.webp 480w, /src/assets/promotions/promo-estate-2026-640.webp 640w"
-            sizes="(min-width: 1024px) 384px, (min-width: 640px) 320px, 272px"
-            alt="Locandina della promozione estiva PizzaRio: pizza da portare al mare ogni domenica dalle 7:30 alle 11."
-            className="mx-auto aspect-[3/4] w-full max-w-[17rem] rounded-[2rem] border-4 border-white/25 object-cover shadow-2xl sm:max-w-xs lg:max-w-sm"
-            loading="eager"
-            decoding="async"
-            width="640"
-            height="853"
-            fetchPriority="high"
-          />
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Hero Section - Ottimizzato per mobile */}
-      <section className="relative bg-pizzario-beige overflow-hidden">
+      <section id={SHOW_SUMMER_PROMO ? undefined : 'home'} className={`relative bg-pizzario-beige overflow-hidden ${!SHOW_SUMMER_PROMO ? 'pt-16 sm:pt-20' : ''}`}>
         {/* MOBILE LAYOUT - struttura verticale */}
         <div className="sm:hidden flex flex-col min-h-screen">
           {/* Parte superiore beige con logo, testo e pulsanti */}
@@ -214,8 +219,8 @@ export default function Index() {
                 src="/src/assets/icons/pizzariologo 1_9.webp"
                 alt="PizzaRio Logo"
                 className="w-full h-auto"
-                
-                loading="lazy"
+                fetchPriority={SHOW_SUMMER_PROMO ? undefined : 'high'}
+                loading={SHOW_SUMMER_PROMO ? 'lazy' : 'eager'}
                 decoding="async"
                 width="600"
                 height="140"
@@ -259,8 +264,8 @@ export default function Index() {
                   src="/src/assets/icons/fotoPizzaBrasileHome.webp"
                   alt="Pizza brasiliana con bandiera del Brasile - PizzaRio San Giovanni Rotondo"
                   className="w-full h-auto drop-shadow-2xl"
-                  
-                  loading="lazy"
+                  fetchPriority={SHOW_SUMMER_PROMO ? undefined : 'high'}
+                  loading={SHOW_SUMMER_PROMO ? 'lazy' : 'eager'}
                   decoding="async"
                   width="800"
                   height="800"
@@ -282,8 +287,8 @@ export default function Index() {
                     src="/src/assets/icons/pizzariologo 1_9.webp"
                     alt="PizzaRio Logo"
                     className="w-full h-auto"
-                    
-                    loading="lazy"
+                    fetchPriority={SHOW_SUMMER_PROMO ? undefined : 'high'}
+                    loading={SHOW_SUMMER_PROMO ? 'lazy' : 'eager'}
                     decoding="async"
                     width="600"
                     height="140"
@@ -331,8 +336,8 @@ export default function Index() {
                   src="/src/assets/icons/fotoPizzaBrasileHome.webp"
                   alt="Pizza brasiliana con bandiera del Brasile - PizzaRio San Giovanni Rotondo"
                   className="w-full h-auto drop-shadow-2xl"
-                  
-                  loading="lazy"
+                  fetchPriority={SHOW_SUMMER_PROMO ? undefined : 'high'}
+                  loading={SHOW_SUMMER_PROMO ? 'lazy' : 'eager'}
                   decoding="async"
                   width="800"
                   height="800"
