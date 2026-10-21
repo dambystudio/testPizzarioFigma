@@ -17,4 +17,7 @@ const App = () => (
   </BrowserRouter>
 );
 
+// Segnala che JavaScript è attivo: le animazioni d'entrata (.reveal) partono nascoste solo in questo caso.
+document.documentElement.classList.add("js");
+
 createRoot(document.getElementById("root")!).render(<App />);

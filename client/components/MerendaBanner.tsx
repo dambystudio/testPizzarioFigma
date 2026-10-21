@@ -1,44 +1,25 @@
-import { useEffect, useState } from 'react';
-import { X, UtensilsCrossed } from 'lucide-react';
+import { Backpack, X } from 'lucide-react';
 
-export function MerendaBanner() {
-  const isSeptemberOrLater = new Date().getMonth() >= 8;
-  const [isVisible, setIsVisible] = useState(isSeptemberOrLater);
-
-  useEffect(() => {
-    if (!isSeptemberOrLater) return;
-    const dismissed = sessionStorage.getItem('merendaBannerDismissed');
-    if (dismissed) setIsVisible(false);
-  }, [isSeptemberOrLater]);
-
-  const handleDismiss = () => {
-    setIsVisible(false);
-    sessionStorage.setItem('merendaBannerDismissed', 'true');
-  };
-
-  if (!isVisible) return null;
-
+// Striscia sottile dentro la navbar fissa: non copre più la hero e rimanda alla sezione merenda.
+export function MerendaBanner({ onDismiss }: { onDismiss: () => void }) {
   return (
-    <div className="fixed top-16 left-0 right-0 z-[60] animate-in slide-in-from-top-4 fade-in duration-300 bg-gradient-to-r from-pizzario-green to-emerald-600 text-white shadow-lg">
-      <div className="container mx-auto px-4 py-3">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 flex-1">
-            <UtensilsCrossed className="w-5 h-5 flex-shrink-0" />
-            <p className="text-sm sm:text-base font-semibold">
-              <span className="hidden sm:inline">🎒 </span>
-              <strong>MERENDA SCOLASTICA DALLE 8:00!</strong>
-              <span className="hidden sm:inline ml-2">Prodotti dolci e salati per i bambini delle elementari</span>
-              <span className="sm:hidden ml-2">Prodotti per bambini</span>
-            </p>
-          </div>
-          <button
-            onClick={handleDismiss}
-            className="p-1.5 hover:bg-white/20 rounded-full transition-colors flex-shrink-0"
-            aria-label="Chiudi banner"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+    <div className="bg-pizzario-yellow text-pizzario-brown">
+      <div className="container mx-auto flex h-9 items-center justify-between gap-3 px-4 sm:px-6 lg:px-12">
+        <a href="#merenda" className="flex min-w-0 items-center gap-2 font-montserrat text-xs font-semibold sm:text-sm">
+          <Backpack className="size-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">
+            <strong>Merenda scolastica dalle 8:00</strong>
+            <span className="hidden sm:inline"> · dolce e salato per i bambini delle elementari</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="-mr-1 rounded-full p-1 transition-colors hover:bg-pizzario-brown/10"
+          aria-label="Chiudi avviso merenda"
+        >
+          <X className="size-4" aria-hidden="true" />
+        </button>
       </div>
     </div>
   );

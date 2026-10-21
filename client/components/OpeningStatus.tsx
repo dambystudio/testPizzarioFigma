@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getOpeningStatus, OPENING_HOURS } from '../lib/opening-hours';
+import { isSchoolSeason } from '../lib/merenda';
 
 const formatNextOpening = (date: Date) => new Intl.DateTimeFormat('it-IT', {
   timeZone: OPENING_HOURS.timeZone,
@@ -30,9 +31,8 @@ export function OpeningStatus() {
     <div className="fixed bottom-4 left-4 z-40 font-montserrat sm:bottom-6 sm:left-6" aria-live="polite">
       {expanded && (
         <div id="opening-status-details" className="absolute bottom-full left-0 mb-2 w-[min(20rem,calc(100vw-2rem))] space-y-1 rounded-2xl border border-pizzario-green/15 bg-pizzario-beige p-4 text-xs text-pizzario-brown shadow-xl">
-          <p><strong>Lunedì–sabato mattina:</strong> chiuso</p>
-          <p><strong>Domenica mattina:</strong> 07:30–11:00 (promo, fino al 31 agosto)</p>
-          <p><strong>Tutte le sere:</strong> 18:00–23:30</p>
+          <p><strong>Tutte le sere:</strong> {OPENING_HOURS.evening}</p>
+          {isSchoolSeason(now) && <p><strong>Mattina, giorni di scuola:</strong> merenda dalle 8:00</p>}
           {!status.isOpen && status.nextOpening && <p className="pt-1"><strong>Prossima apertura:</strong> {formatNextOpening(status.nextOpening.date)}</p>}
           <p className="pt-1 text-[11px] italic">Orari in tempo reale · fuso {OPENING_HOURS.timeZone}</p>
         </div>
@@ -43,9 +43,12 @@ export function OpeningStatus() {
         aria-expanded={expanded}
         aria-controls="opening-status-details"
         aria-label={`${status.isOpen ? 'Aperto ora' : 'Chiuso ora'}. ${expanded ? 'Nascondi' : 'Mostra'} gli orari`}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pizzario-green ${status.isOpen ? 'bg-pizzario-green text-white' : 'bg-pizzario-beige text-pizzario-red ring-1 ring-pizzario-red/15'}`}
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pizzario-green ${status.isOpen ? 'bg-pizzario-green-dark text-white' : 'bg-pizzario-beige text-pizzario-red ring-1 ring-pizzario-red/15'}`}
       >
-        <span className="h-2 w-2 rounded-full bg-current" aria-hidden="true" />
+        <span className="relative flex h-2 w-2" aria-hidden="true">
+          {status.isOpen && <span className="absolute inline-flex h-full w-full rounded-full bg-current opacity-75 motion-safe:animate-ping" />}
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-current" />
+        </span>
         {status.isOpen ? 'Aperto ora' : 'Chiuso ora'}
         <span className="text-[10px] opacity-70" aria-hidden="true">{expanded ? '↓' : '↑'}</span>
       </button>

@@ -56,6 +56,9 @@
     --pizzario-red: 359 62% 39%;
     --pizzario-red-light: 359 65% 56%;
     --pizzario-brown: 30 25% 26%;
+    /* Darker green for text on beige/white (the light green fails contrast), yellow for the school-snack notice */
+    --pizzario-green-dark: 130 40% 30%;
+    --pizzario-yellow: 45 89% 57%;
   }
 
   .dark {
@@ -133,6 +136,55 @@
 
   .skip-link {
     @apply fixed left-4 top-4 z-[100] -translate-y-20 rounded-md bg-pizzario-brown px-4 py-3 font-montserrat text-sm font-bold text-white transition-transform focus:translate-y-0;
+  }
+}
+
+/* Animazioni d'entrata allo scroll.
+   Gli elementi .reveal partono nascosti solo se lo script è attivo (classe .js su <html>),
+   quindi senza JavaScript il contenuto resta sempre visibile. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    background-color 0.3s ease;
+}
+
+.js .reveal.reveal-zoom {
+  transform: scale(0.94);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero: la pizza scivola dentro dal lato verde. Solo movimento, niente dissolvenza,
+   così l'immagine principale è visibile da subito (meglio per la velocità percepita). */
+@keyframes hero-pizza-in {
+  from {
+    transform: translateX(48px) rotate(6deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.hero-pizza-in {
+  animation: hero-pizza-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reveal.reveal-zoom {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-pizza-in {
+    animation: none;
   }
 }
 

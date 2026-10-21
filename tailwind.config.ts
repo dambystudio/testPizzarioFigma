@@ -60,6 +60,8 @@ export default {
         pizzario: {
           beige: "hsl(var(--pizzario-beige))",
           green: "hsl(var(--pizzario-green))",
+          "green-dark": "hsl(var(--pizzario-green-dark))",
+          yellow: "hsl(var(--pizzario-yellow))",
           red: "hsl(var(--pizzario-red))",
           "red-light": "hsl(var(--pizzario-red-light))",
           brown: "hsl(var(--pizzario-brown))",
