@@ -7,26 +7,22 @@
 
   <!-- Primary Meta Tags -->
   <meta name="google-site-verification" content="Y3h31XjH0KerV6_JCkCFRZ9ADka9o7_fOWgvmSaXb7A" />
-  <title>PizzaRio | Pizzeria Italo-Brasiliana a San Giovanni Rotondo</title>
-  <meta name="title" content="PizzaRio | Pizzeria Italo-Brasiliana a San Giovanni Rotondo" />
+  <title>Pizzeria a San Giovanni Rotondo | PizzaRio, pizza italo-brasiliana</title>
+  <meta name="title" content="Pizzeria a San Giovanni Rotondo | PizzaRio, pizza italo-brasiliana" />
   <meta name="description"
-    content="Scopri PizzaRio, la pizzeria dove la tradizione italiana incontra lo spirito brasiliano. Pizza artigianale con ingredienti freschi a San Giovanni Rotondo (FG). Prenota ora!" />
-  <meta name="keywords"
-    content="pizzeria san giovanni rotondo, pizza artigianale, pizzeria brasiliana, ristorante italiano, pizza napoletana, pizzeria foggia, consegna pizza, pizza a domicilio" />
+    content="Pizzeria italo-brasiliana a San Giovanni Rotondo (FG): pizze da 4,50 €, al tavolo o da asporto. Aperti tutte le sere 18:00–23:30. Chiama per ordinare." />
   <meta name="author" content="PizzaRio" />
   <meta name="robots" content="index, follow" />
-  <meta name="language" content="Italian" />
-  <meta name="revisit-after" content="7 days" />
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://pizzariosgr.it/" />
 
   <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="restaurant" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pizzariosgr.it/" />
-  <meta property="og:title" content="PizzaRio | Pizzeria Italo-Brasiliana a San Giovanni Rotondo" />
+  <meta property="og:title" content="Pizzeria a San Giovanni Rotondo | PizzaRio, pizza italo-brasiliana" />
   <meta property="og:description"
-    content="Scopri PizzaRio, la pizzeria dove la tradizione italiana incontra lo spirito brasiliano. Pizza artigianale con ingredienti freschi. Prenota ora!" />
+    content="Pizzeria italo-brasiliana a San Giovanni Rotondo: pizze, panini e panzerotti. Aperti tutte le sere 18:00–23:30." />
   <meta property="og:image" content="https://pizzariosgr.it/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -36,7 +32,7 @@
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://pizzariosgr.it/" />
-  <meta property="twitter:title" content="PizzaRio | Pizzeria Italo-Brasiliana a San Giovanni Rotondo" />
+  <meta property="twitter:title" content="Pizzeria a San Giovanni Rotondo | PizzaRio, pizza italo-brasiliana" />
   <meta property="twitter:description"
     content="Scopri PizzaRio, la pizzeria dove la tradizione italiana incontra lo spirito brasiliano. Pizza artigianale con ingredienti freschi." />
   <meta property="twitter:image" content="https://pizzariosgr.it/og-image.jpg" />
@@ -61,11 +57,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
   <!-- Preload critical images for LCP (WebP format) -->
-  <link rel="preload" as="image" type="image/webp" href="/src/assets/icons/pizzariologo 1_9.webp" />
-  <link rel="preload" as="image" type="image/webp" href="/src/assets/icons/fotoPizzaBrasileHome.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="/images/icons/fotoPizzaBrasileHome.webp" fetchpriority="high" />
   <!-- Preload promo estate (disattivato assieme alla sezione promo in Index.tsx; decommentare se si riattiva SHOW_SUMMER_PROMO)
-  <link rel="preload" as="image" type="image/webp" href="/src/assets/promotions/promo-estate-2026-480.webp"
-    imagesrcset="/src/assets/promotions/promo-estate-2026-320.webp 320w, /src/assets/promotions/promo-estate-2026-480.webp 480w, /src/assets/promotions/promo-estate-2026-640.webp 640w"
+  <link rel="preload" as="image" type="image/webp" href="/images/promotions/promo-estate-2026-480.webp"
+    imagesrcset="/images/promotions/promo-estate-2026-320.webp 320w, /images/promotions/promo-estate-2026-480.webp 480w, /images/promotions/promo-estate-2026-640.webp 640w"
     imagesizes="(min-width: 1024px) 384px, (min-width: 640px) 320px, 272px" fetchpriority="high" />
   -->
 
@@ -102,13 +97,13 @@
         "latitude": 41.7056901,
         "longitude": 15.7193335
       },
-      "image": [
-        "https://pizzariosgr.it/og-image.jpg",
-        "https://pizzariosgr.it/src/assets/icons/pizzariologo%201_9.png"
-      ],
+      "image": "https://pizzariosgr.it/og-image.jpg",
+      "logo": "https://pizzariosgr.it/images/icons/logo-pizzario.png",
       "priceRange": "€€",
       "servesCuisine": ["Italian", "Brazilian", "Pizza"],
-      "hasMenu": "https://pizzariosgr.it/menu/",
+      "hasMenu": { "@id": "https://pizzariosgr.it/menu/#menu" },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=PizzaRio+Via+Monsignor+Antonio+Tortorelli+31+San+Giovanni+Rotondo",
+      "areaServed": { "@type": "City", "name": "San Giovanni Rotondo" },
       "acceptsReservations": true,
       "openingHoursSpecification": [
         {
@@ -123,6 +118,18 @@
         "https://www.instagram.com/pizzario25",
         "https://www.tiktok.com/@pizzario53"
       ]
+    }
+    </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://pizzariosgr.it/#website",
+      "url": "https://pizzariosgr.it/",
+      "name": "PizzaRio",
+      "alternateName": ["Pizza Rio", "Pizzaria Rio"],
+      "inLanguage": "it-IT",
+      "publisher": { "@id": "https://pizzariosgr.it/#restaurant" }
     }
     </script>
 </head>

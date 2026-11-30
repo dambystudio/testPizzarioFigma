@@ -2,12 +2,12 @@ import sharp from 'sharp';
 import { readdir, stat } from 'fs/promises';
 import { join, parse } from 'path';
 
-const ICONS_DIR = './public/src/assets/icons';
+const ICONS_DIR = './public/images/icons';
 
 // Immagini da convertire in WebP con le dimensioni ottimali
 const imagesToOptimize = [
   { name: 'fotoPizzaBrasileHome.png', width: 800, quality: 80 },
-  { name: 'pizzariologo 1_9.png', width: 600, quality: 85 },
+  { name: 'logo-pizzario.png', width: 600, quality: 85 },
   { name: 'bandieraBrasile.png', width: 300, quality: 80 },
   { name: 'fotoPizzaIconaDisegnata.png', width: 100, quality: 80 },
   { name: 'IconaTelefono.png', width: 100, quality: 80 },

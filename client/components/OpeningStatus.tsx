@@ -8,11 +8,12 @@ const formatNextOpening = (date: Date) => new Intl.DateTimeFormat('it-IT', {
 }).format(date);
 
 export function OpeningStatus() {
-  const [now, setNow] = useState(() => new Date());
+  // Parte vuoto: la pagina è prerenderizzata al build, quindi l'ora vera si conosce solo nel browser.
+  const [now, setNow] = useState<Date | null>(null);
   const [expanded, setExpanded] = useState(false);
-  const status = getOpeningStatus(now);
 
   useEffect(() => {
+    setNow(new Date());
     let interval: number;
     const startInterval = window.setTimeout(() => {
       setNow(new Date());
@@ -26,6 +27,9 @@ export function OpeningStatus() {
       document.removeEventListener('visibilitychange', refresh);
     };
   }, []);
+
+  if (!now) return null;
+  const status = getOpeningStatus(now);
 
   return (
     <div className="fixed bottom-4 left-4 z-40 font-montserrat sm:bottom-6 sm:left-6" aria-live="polite">

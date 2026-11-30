@@ -1,23 +1,25 @@
 import "./global.css";
 
-import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import Menu from "./pages/Menu";
-import NotFound from "./pages/NotFound";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { AppRoutes } from "./routes";
+import { startAnalytics } from "./lib/analytics";
 
 const App = () => (
   <BrowserRouter>
-    <Routes>
-      <Route path="/" element={<Index />} />
-      <Route path="/menu" element={<Menu />} />
-      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <AppRoutes />
   </BrowserRouter>
 );
 
 // Segnala che JavaScript è attivo: le animazioni d'entrata (.reveal) partono nascoste solo in questo caso.
 document.documentElement.classList.add("js");
 
-createRoot(document.getElementById("root")!).render(<App />);
+// Le pagine arrivano già prerenderizzate (scripts/generate-static-routes.mjs): in quel caso React le idrata.
+const root = document.getElementById("root")!;
+if (root.hasChildNodes()) {
+  hydrateRoot(root, <App />);
+} else {
+  createRoot(root).render(<App />);
+}
+
+startAnalytics();

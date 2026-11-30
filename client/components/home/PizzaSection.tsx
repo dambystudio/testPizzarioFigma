@@ -48,7 +48,7 @@ export function PizzaSection() {
             Le nostre pizze
           </h2>
           <img
-            src="/src/assets/icons/fotoPizzaIconaDisegnata.webp"
+            src="/images/icons/fotoPizzaIconaDisegnata.webp"
             alt=""
             className="size-12 object-contain sm:size-16"
             loading="lazy"
@@ -69,8 +69,8 @@ export function PizzaSection() {
           <div className="grid grid-cols-6 content-start gap-3 sm:gap-4">
             <figure className="reveal reveal-zoom group relative col-span-6 overflow-hidden rounded-2xl">
               <img
-                src={`/src/assets/icons/${hero.file}.webp`}
-                srcSet={`/src/assets/icons/${hero.file}-optimized.webp 420w, /src/assets/icons/${hero.file}.webp ${hero.width}w`}
+                src={`/images/icons/${hero.file}.webp`}
+                srcSet={`/images/icons/${hero.file}-optimized.webp 420w, /images/icons/${hero.file}.webp ${hero.width}w`}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 alt={hero.alt}
                 className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -86,8 +86,8 @@ export function PizzaSection() {
             {rest.map((photo, index) => (
               <div key={photo.file} style={revealDelay(index + 1, 100)} className="reveal reveal-zoom group col-span-2 overflow-hidden rounded-2xl">
               <img
-                src={`/src/assets/icons/${photo.file}-optimized.webp`}
-                srcSet={`/src/assets/icons/${photo.file}-optimized.webp 420w, /src/assets/icons/${photo.file}.webp ${photo.width}w`}
+                src={`/images/icons/${photo.file}-optimized.webp`}
+                srcSet={`/images/icons/${photo.file}-optimized.webp 420w, /images/icons/${photo.file}.webp ${photo.width}w`}
                 sizes="(min-width: 1024px) 17vw, 33vw"
                 alt={photo.alt}
                 className="aspect-square w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"

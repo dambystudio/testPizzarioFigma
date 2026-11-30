@@ -10,10 +10,13 @@ import { ContactSection } from '../components/home/ContactSection';
 import { SiteFooter } from '../components/home/SiteFooter';
 import { PHONE, PHONE_DISPLAY } from '../lib/business';
 import { useMerendaNotice } from '../lib/merenda';
-import { revealDelay, useReveal } from '../hooks/use-reveal';
+import { useReveal } from '../hooks/use-reveal';
 
 // Flag per mostrare/nascondere la sezione Promo Estate (impostare su `true` per riattivarla in futuro)
 const SHOW_SUMMER_PROMO = false;
+
+// React 18 non riconosce `fetchPriority` e lo scarta: l'attributo va passato in minuscolo.
+const highPriority = { fetchpriority: 'high' } as Record<string, string>;
 
 const navLinks = [
   { href: '#chi-siamo', label: 'Chi siamo' },
@@ -45,10 +48,9 @@ export default function Index() {
   return (
     <div className="w-full overflow-x-hidden">
       <Seo
-        title="PizzaRio | Pizzeria Italo-Brasiliana a San Giovanni Rotondo"
-        description="Scopri PizzaRio, la pizzeria dove la tradizione italiana incontra lo spirito brasiliano. Pizza artigianale con ingredienti freschi a San Giovanni Rotondo (FG). Prenota ora!"
+        title="Pizzeria a San Giovanni Rotondo | PizzaRio, pizza italo-brasiliana"
+        description="Pizzeria italo-brasiliana a San Giovanni Rotondo (FG): pizze da 4,50 €, al tavolo o da asporto. Aperti tutte le sere 18:00–23:30. Chiama per ordinare."
         canonical="/"
-        ogType="restaurant"
       />
       {/* Navbar fissa: logo, link, pulsante Chiama e (in periodo scolastico) la striscia merenda */}
       <header className="fixed top-0 left-0 right-0 z-50 shadow-md">
@@ -57,7 +59,7 @@ export default function Index() {
             <div className="flex items-center justify-between gap-4">
               <a href="#home" className="flex items-center">
                 <img
-                  src="/src/assets/icons/pizzariologo 1_9.webp"
+                  src="/images/icons/logo-pizzario.webp"
                   alt="PizzaRio, torna all'inizio"
                   className="h-10 sm:h-12 lg:h-14 w-auto"
                   loading="eager"
@@ -153,8 +155,8 @@ export default function Index() {
               <a href="tel:+393880993921" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 font-montserrat font-bold text-pizzario-red shadow-xl transition hover:-translate-y-0.5 hover:bg-pizzario-beige focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Info e prenotazioni: 388 099 3921</a>
             </div>
             <img
-              src="/src/assets/promotions/promo-estate-2026-320.webp"
-              srcSet="/src/assets/promotions/promo-estate-2026-320.webp 320w, /src/assets/promotions/promo-estate-2026-480.webp 480w, /src/assets/promotions/promo-estate-2026-640.webp 640w"
+              src="/images/promotions/promo-estate-2026-320.webp"
+              srcSet="/images/promotions/promo-estate-2026-320.webp 320w, /images/promotions/promo-estate-2026-480.webp 480w, /images/promotions/promo-estate-2026-640.webp 640w"
               sizes="(min-width: 1024px) 384px, (min-width: 640px) 320px, 272px"
               alt="Locandina della promozione estiva PizzaRio: pizza da portare al mare ogni domenica dalle 7:30 alle 11."
               className="mx-auto aspect-[3/4] w-full max-w-[17rem] rounded-[2rem] border-4 border-white/25 object-cover shadow-2xl sm:max-w-xs lg:max-w-sm"
@@ -162,7 +164,7 @@ export default function Index() {
               decoding="async"
               width="640"
               height="853"
-              fetchPriority="high"
+              {...highPriority}
             />
           </div>
         </section>
@@ -174,13 +176,12 @@ export default function Index() {
         <div className="sm:hidden flex flex-col min-h-screen">
           {/* Parte superiore beige con logo, testo e pulsanti */}
           <div className="flex-1 flex flex-col justify-center px-6 py-8">
-            {/* Logo centrato */}
-            <div className="reveal w-full max-w-[260px] mx-auto mb-4">
+            {/* Logo centrato. Niente animazione d'entrata nella hero: il contenuto prerenderizzato si vede subito */}
+            <div className="w-full max-w-[260px] mx-auto mb-4">
               <img
-                src="/src/assets/icons/pizzariologo 1_9.webp"
-                alt="PizzaRio Logo"
+                src="/images/icons/logo-pizzario.webp"
+                alt="PizzaRio"
                 className="w-full h-auto"
-                fetchPriority={SHOW_SUMMER_PROMO ? undefined : 'high'}
                 loading={SHOW_SUMMER_PROMO ? 'lazy' : 'eager'}
                 decoding="async"
                 width="600"
@@ -189,12 +190,12 @@ export default function Index() {
             </div>
 
             {/* Welcome Text centrato */}
-            <p className="reveal text-pizzario-brown text-sm leading-relaxed font-montserrat font-normal text-center max-w-[320px] mx-auto" style={revealDelay(1, 120)}>
+            <p className="text-pizzario-brown text-sm leading-relaxed font-montserrat font-normal text-center max-w-[320px] mx-auto">
               Benvenuti da PizzaRio, dove lo spirito brasiliano e la cucina italiana si uniscono insieme per creare un'indimenticabile esperienza culinaria
             </p>
 
             {/* CTA Buttons centrati */}
-            <div className="reveal flex flex-col gap-3 mt-6 px-4" style={revealDelay(2, 120)}>
+            <div className="flex flex-col gap-3 mt-6 px-4">
               <a
                 href="/menu/"
                 className="inline-flex items-center justify-center px-6 py-3 bg-pizzario-green text-white text-sm font-montserrat font-semibold rounded-full shadow-lg"
@@ -222,10 +223,10 @@ export default function Index() {
             <div className="bg-pizzario-green w-full pt-6 pb-10 px-0" style={{ clipPath: 'ellipse(85% 100% at 50% 100%)' }}>
               <div className="w-full px-0">
                 <img
-                  src="/src/assets/icons/fotoPizzaBrasileHome.webp"
+                  src="/images/icons/fotoPizzaBrasileHome.webp"
                   alt="Pizza brasiliana con bandiera del Brasile - PizzaRio San Giovanni Rotondo"
                   className="hero-pizza-in w-full h-auto drop-shadow-2xl"
-                  fetchPriority={SHOW_SUMMER_PROMO ? undefined : 'high'}
+                  {...(SHOW_SUMMER_PROMO ? {} : highPriority)}
                   loading={SHOW_SUMMER_PROMO ? 'lazy' : 'eager'}
                   decoding="async"
                   width="800"
@@ -243,12 +244,11 @@ export default function Index() {
               {/* Logo e testo sulla sinistra */}
               <div className="max-w-[55%] lg:max-w-[45%] xl:max-w-[42%]">
                 {/* Logo */}
-                <div className="reveal w-full max-w-[400px] lg:max-w-[550px] xl:max-w-[600px] mb-6 lg:mb-8">
+                <div className="w-full max-w-[400px] lg:max-w-[550px] xl:max-w-[600px] mb-6 lg:mb-8">
                   <img
-                    src="/src/assets/icons/pizzariologo 1_9.webp"
-                    alt="PizzaRio Logo"
+                    src="/images/icons/logo-pizzario.webp"
+                    alt="PizzaRio"
                     className="w-full h-auto"
-                    fetchPriority={SHOW_SUMMER_PROMO ? undefined : 'high'}
                     loading={SHOW_SUMMER_PROMO ? 'lazy' : 'eager'}
                     decoding="async"
                     width="600"
@@ -257,12 +257,12 @@ export default function Index() {
                 </div>
 
                 {/* Welcome Text */}
-                <p className="reveal text-pizzario-brown text-base md:text-lg lg:text-2xl xl:text-[26px] leading-relaxed font-montserrat font-normal max-w-[550px] mt-4 lg:mt-6" style={revealDelay(1, 120)}>
+                <p className="text-pizzario-brown text-base md:text-lg lg:text-2xl xl:text-[26px] leading-relaxed font-montserrat font-normal max-w-[550px] mt-4 lg:mt-6">
                   Benvenuti da PizzaRio, dove lo spirito brasiliano e la cucina italiana si uniscono insieme per creare un'indimenticabile esperienza culinaria
                 </p>
 
                 {/* CTA Buttons */}
-                <div className="reveal flex flex-row flex-wrap gap-5 mt-10 lg:mt-12" style={revealDelay(2, 120)}>
+                <div className="flex flex-row flex-wrap gap-5 mt-10 lg:mt-12">
                   <a
                     href="/menu/"
                     className="inline-flex items-center justify-center whitespace-nowrap px-8 lg:px-10 py-4 lg:py-5 bg-pizzario-green text-white text-base lg:text-xl font-montserrat font-semibold rounded-full hover:bg-pizzario-green/90 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-all duration-300 shadow-lg hover:shadow-xl"
@@ -294,10 +294,10 @@ export default function Index() {
               {/* Pizza Image */}
               <div className="absolute right-0 top-[40%] -translate-y-1/2 w-[95%] lg:w-[97%] max-w-none z-20">
                 <img
-                  src="/src/assets/icons/fotoPizzaBrasileHome.webp"
+                  src="/images/icons/fotoPizzaBrasileHome.webp"
                   alt="Pizza brasiliana con bandiera del Brasile - PizzaRio San Giovanni Rotondo"
                   className="hero-pizza-in w-full h-auto drop-shadow-2xl"
-                  fetchPriority={SHOW_SUMMER_PROMO ? undefined : 'high'}
+                  {...(SHOW_SUMMER_PROMO ? {} : highPriority)}
                   loading={SHOW_SUMMER_PROMO ? 'lazy' : 'eager'}
                   decoding="async"
                   width="800"
@@ -309,7 +309,7 @@ export default function Index() {
             {/* Decorative green blob - bottom left */}
             <div className="absolute bottom-[8%] left-0 w-16 h-24 lg:w-20 lg:h-28 xl:w-24 xl:h-32 z-5">
               <img
-                src="/src/assets/icons/poligonoVerde.webp"
+                src="/images/icons/poligonoVerde.webp"
                 alt=""
                 className="w-full h-full object-contain"
                 loading="lazy"

@@ -18,7 +18,7 @@ export function ContactSection() {
             Vieni a trovarci
           </h2>
           <img
-            src="/src/assets/icons/IconaTelefono.webp"
+            src="/images/icons/IconaTelefono.webp"
             alt=""
             className="w-12 sm:w-14"
             loading="lazy"
@@ -44,6 +44,9 @@ export function ContactSection() {
                 <span className="block whitespace-nowrap font-margarine text-3xl sm:text-4xl">{PHONE_DISPLAY}</span>
               </span>
             </a>
+            <p style={revealDelay(1)} className="reveal -mt-1 px-1 font-montserrat text-sm text-pizzario-brown/80">
+              Solo ritiro in pizzeria: al momento non facciamo consegne a domicilio.
+            </p>
 
             <div style={revealDelay(2)} className="reveal rounded-2xl bg-white/70 p-5 sm:p-6">
               <div className="flex items-start gap-4">
@@ -134,7 +137,10 @@ export function ContactSection() {
                     Apri in Google Maps
                   </a>
                 </div>
-                <p className="font-montserrat text-xs text-white/70">La mappa è fornita da Google e si carica solo dopo il clic.</p>
+                <p className="font-montserrat text-xs text-white/70">
+                  La mappa è fornita da Google e si carica solo dopo il clic.{' '}
+                  <a href="/privacy/" className="underline underline-offset-2 hover:text-white">Privacy</a>
+                </p>
               </div>
             )}
           </div>

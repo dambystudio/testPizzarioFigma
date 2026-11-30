@@ -10,7 +10,7 @@ export default function Menu() {
     <div className="min-h-screen bg-pizzario-beige text-pizzario-brown">
       <Seo
         title="Menu PizzaRio: pizze, panini e prezzi | San Giovanni Rotondo"
-        description="Consulta il menu PizzaRio con pizze, panini, panzerotti, bevande e prezzi. Pizzeria italo-brasiliana a San Giovanni Rotondo: chiama e prenota."
+        description="Menu PizzaRio con pizze, panini, panzerotti, bevande e prezzi. Pizzeria italo-brasiliana a San Giovanni Rotondo: prenota o ordina da asporto."
         canonical="/menu/"
       />
       <a className="skip-link" href="#contenuto-menu">Vai al contenuto del menu</a>
@@ -21,7 +21,7 @@ export default function Menu() {
             <ArrowLeft className="size-5" aria-hidden="true" />
             <span className="hidden sm:inline">Torna al sito</span>
           </Link>
-          <img src="/src/assets/icons/pizzariologo 1_9.webp" alt="PizzaRio" className="h-9 w-auto sm:h-11" width="600" height="140" />
+          <img src="/images/icons/logo-pizzario.webp" alt="PizzaRio" className="h-9 w-auto sm:h-11" width="600" height="140" />
           <a href={`tel:${phoneNumber}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-pizzario-green px-4 font-montserrat text-sm font-bold text-white shadow-sm transition hover:bg-pizzario-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pizzario-red">
             <Phone className="size-4" aria-hidden="true" /> <span className="hidden sm:inline">Prenota</span>
           </a>
@@ -41,9 +41,9 @@ export default function Menu() {
             <div>
               <p className="font-montserrat text-xs font-bold uppercase tracking-[0.18em] text-pizzario-green">PizzaRio</p>
               <h1 className="mt-2 font-margarine text-4xl leading-none text-pizzario-brown sm:text-5xl">Il nostro menu</h1>
-              <p className="mt-3 max-w-xl font-montserrat text-sm leading-relaxed text-pizzario-brown/80 sm:text-base">Scegli una categoria qui sotto. Per prenotazioni, disponibilità e allergeni chiamaci al <a className="font-bold text-pizzario-red underline decoration-pizzario-red/40 underline-offset-4" href={`tel:${phoneNumber}`}>388 099 3921</a>.</p>
+              <p className="mt-3 max-w-xl font-montserrat text-sm leading-relaxed text-pizzario-brown/80 sm:text-base">Scegli una categoria qui sotto. Per prenotazioni, ordini da asporto e allergeni chiamaci al <a className="font-bold text-pizzario-red underline decoration-pizzario-red/40 underline-offset-4" href={`tel:${phoneNumber}`}>388 099 3921</a>. Non facciamo consegne a domicilio: gli ordini si ritirano in pizzeria.</p>
             </div>
-            <img src="/src/assets/icons/pizza1-optimized.webp" alt="Pizza PizzaRio" className="hidden aspect-square w-48 justify-self-end rounded-full border-4 border-pizzario-green/25 object-cover shadow-lg md:block" width="500" height="411" loading="eager" />
+            <img src="/images/icons/pizza1-optimized.webp" alt="Pizza PizzaRio" className="hidden aspect-square w-48 justify-self-end rounded-full border-4 border-pizzario-green/25 object-cover shadow-lg md:block" width="500" height="411" loading="eager" />
           </div>
         </section>
 

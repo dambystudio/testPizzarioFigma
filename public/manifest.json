@@ -9,7 +9,7 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/src/assets/icons/pizzariologo 1_9.png",
+      "src": "/images/icons/logo-pizzario.png",
       "sizes": "any",
       "type": "image/png",
       "purpose": "any maskable"

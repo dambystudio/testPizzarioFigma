@@ -52,8 +52,8 @@ export function AboutSection() {
 
         <div style={revealDelay(2)} className="reveal reveal-zoom relative mx-auto w-full max-w-md lg:max-w-[520px]">
           <img
-            src="/src/assets/icons/pizza1.webp"
-            srcSet="/src/assets/icons/pizza1-optimized.webp 420w, /src/assets/icons/pizza1.webp 1006w"
+            src="/images/icons/pizza1.webp"
+            srcSet="/images/icons/pizza1-optimized.webp 420w, /images/icons/pizza1.webp 1006w"
             sizes="(min-width: 1024px) 45vw, 90vw"
             alt="Calzone appena sfornato con il cornicione dorato"
             className="aspect-[4/3] w-full rounded-[2rem] object-cover lg:aspect-[5/6] lg:max-h-[600px]"
@@ -63,7 +63,7 @@ export function AboutSection() {
             height="1020"
           />
           <img
-            src="/src/assets/icons/bandieraBrasile.webp"
+            src="/images/icons/bandieraBrasile.webp"
             alt=""
             className="absolute -bottom-6 -left-4 w-28 drop-shadow-xl sm:w-36 lg:-left-10"
             loading="lazy"
@@ -72,7 +72,7 @@ export function AboutSection() {
             height="300"
           />
           <img
-            src="/src/assets/icons/fotoPomodoro.webp"
+            src="/images/icons/fotoPomodoro.webp"
             alt=""
             className="absolute -right-3 -top-6 w-16 rotate-12 sm:w-20"
             loading="lazy"

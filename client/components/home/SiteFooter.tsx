@@ -17,7 +17,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <img
-              src="/src/assets/icons/pizzariologo 1_9.webp"
+              src="/images/icons/logo-pizzario.webp"
               alt="PizzaRio"
               className="h-16 w-auto rounded-xl bg-pizzario-beige px-4 py-2 sm:h-20"
               loading="lazy"
@@ -65,8 +65,12 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 md:flex-row md:items-center">
           <p className="font-montserrat text-sm text-white/70">
-            © {new Date().getFullYear()} PizzaRio. Tutti i diritti riservati.
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> PizzaRio. Tutti i diritti riservati.
             {VAT_NUMBER && <> · P.IVA {VAT_NUMBER}</>}
+            {' · '}
+            <a href="/privacy/" className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-pizzario-green">
+              Privacy e cookie
+            </a>
           </p>
           <a
             href="https://linktr.ee/dambystudio"
@@ -76,7 +80,7 @@ export function SiteFooter() {
           >
             Realizzato da
             <img
-              src="/src/assets/icons/logoDambyStudio.webp"
+              src="/images/icons/logoDambyStudio.webp"
               alt=""
               className="h-8 w-auto"
               loading="lazy"

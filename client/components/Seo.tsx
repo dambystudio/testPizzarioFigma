@@ -5,7 +5,7 @@ type SeoProps = {
   description: string;
   canonical?: string;
   robots?: string;
-  ogType?: "website" | "restaurant";
+  ogType?: "website";
 };
 
 const siteUrl = "https://pizzariosgr.it";

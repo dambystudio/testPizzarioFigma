@@ -24,3 +24,8 @@ export const SOCIALS = {
 
 // TODO: inserire la partita IVA reale. Finché è vuota il footer non mostra nessun numero.
 export const VAT_NUMBER = '';
+
+// Titolare del trattamento per la pagina privacy.
+export const OWNER_NAME = 'Miriam Torres';
+// TODO: inserire l'email per le richieste privacy. Finché è vuota la pagina indica solo il telefono.
+export const PRIVACY_EMAIL = '';
